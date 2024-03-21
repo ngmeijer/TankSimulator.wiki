@@ -82,3 +82,34 @@ To blow more life into a game, in my opinion, it needs a presence other than the
 | Patrol               | The AI generates a set of points on the NavMesh. This time, these positions are possible patrol points. Again, the AI will filter out the best patrol points and then moves to the chosen patrol point. At first, I was planning to manually place patrol points (empty transforms) around the level from which the AI would filter a proper point, but that wouldn’t scale well at all if I decide I want to adjust the level design or create new levels. So I went for “random” point generation on the NavMesh. | ![Picture9](https://github.com/ngmeijer/TankSimulator/assets/58357808/8b39114c-7ccd-4778-9207-16efe6b8a047)|
 | Shoot                | The AI will check if the player is in range, inside the Field of View and if there is a clear Line of Sight. If all conditions are met, the AI will check if it meets the requirements to fire a shell towards the player, and proceeds to do so if possible. | ![Picture10](https://github.com/ngmeijer/TankSimulator/assets/58357808/a6d9e0b1-e48a-4bca-98d2-246af2fc813d)|
 | Investigate           | The player will check if the player meets all the requirements from the “shoot” node but with higher values (more range, wider FOV). When these nodes return success, the AI will start to move towards the player. Eventually, the player will get into shooting range and therefore the tree will switch to the “shoot” branch. | ![Picture11](https://github.com/ngmeijer/TankSimulator/assets/58357808/b2a8ec5a-c0ee-46d4-9d1b-0fd3cc43318a)|
+
+<br>
+Sometimes it would be rather difficult to debug what the cause of a certain problem was because I do not have a visual node editor (something to develop in the future, so it is possible to release this behaviour tree code as a plugin). Designing the tree with the website https://miro.com/ made it more doable to get an understanding of how I would imagine the final behaviour. I used this method to structure the tree in Unity as well, as can be seen in “Figure 15 Behaviour tree hierarchy”. In “Figure 16 Behaviour tree inspector”, the base setup for every node can be seen. Any logic node has this setup, as well as possible additional variables for that node.
+Another way to understand why the behaviour did not work as expected and desired, was by logging the “nodeState” of all (or just the selected) nodes, as can be seen in “Figure 14 Behaviour tree console logging“. 
+To take one of the logs as a demonstration: “SEQUENCE: Branch [2] Action – Set Player As Turret Focus – [ log count ]”.
+SEQUENCE = Clarification on the type of parent node: selector, sequence (these are called “composite nodes”), or an inverter (which is a “decorator” type node).
+Branch = is either red, orange, or green. Red means FAILURE, orange means RUNNING, and green means SUCCESS.
+Action = the type of child node. Can be either an Action or a Condition. Although this type is just for debugging & organizing the tree. I have not made concrete “action” and “condition” nodes for them, unlike the composite nodes.
+<br>
+The advantage of a behaviour tree compared to a finite state is that I do not have to manage a ton of transition conditions. Instead, I only have to check conditions that are relevant to that specific branch. Example: to transition into the cover branch, I only need to check if the agent needs to repair (armour < certain percentage). If that condition fails, I know the entire branch doesn’t need to be executed.
+
+![Picture12](https://github.com/ngmeijer/TankSimulator/assets/58357808/3767ec8a-a377-4211-abac-e2a59fc686c5)
+![Picture14](https://github.com/ngmeijer/TankSimulator/assets/58357808/70b0904a-1a0c-4f8b-b7a7-d2dda89e73f0)
+
+<h2>Damage registration system </h2>
+
+In a tank combat game, the tanks need to be able to be destroyed. That is why I spent a few weeks developing a damage registration/health & armour system, as well as a way to repair that damage. 
+With this component, the shells that hit the tank get registered and damage is applied to the part it hit. Once a part (can be the left track, right track, hull or the turret) has been destroyed (no armour and no health left), the tank explodes & therefore has been defeated. If a part has not been destroyed but its armour has been depleted, the armour can be regenerated. The same cannot be said for the health bar, as that is considered permanent damage.
+The player can inspect their tank by pressing the corresponding input. The camera view will then switch to an “inspection view” (Figure 17 Tank inspection view), where the properties for each tank can be seen, and repaired if necessary. The camera can rotate around the tank in a full 360° circle, as well as zoom in to a certain depth. <br>
+This same component is being reused for the enemy AI, as I have made it as generic as possible. This way, I did not have to write the same logic twice in a slightly different manner. For hostile tank inspection, I did make a “hostile tank inspection view”.
+![Picture15](https://github.com/ngmeijer/TankSimulator/assets/58357808/47eaf494-3a79-4b87-b24a-c663c9401209)
+
+<h2>Main menu </h2>
+Every game of course needs a main menu to start the gameplay. I have always been a fan of these interactive menus. It makes the game feel more alive and adds to the atmosphere. For example, in my menu, I added a tank of which the barrel follows the position of the mouse. When I click any of the buttons, it shoots a shell, playing an explosion particle system. When loading the main menu scene, the gameplay scene is loaded asynchronously in the background. This prevents any loading screen or hiccups/lag when clicking “play”. 
+
+![Picture16](https://github.com/ngmeijer/TankSimulator/assets/58357808/1e09870d-0488-48b5-961c-044df3b6aa57)
+
+<h2>New input system </h2>
+At first, I was still using the input handling system I was used to. However, during one of the Guided Work meetings and one of my QA sessions, I received the feedback I might want to check out the new input system, designed with several input devices in mind. This way, it is easier to add new ways of input later on in development. It took some time and getting used to the new approach to handling input, but I got at least the basics of how it works down. Overall, it is more robust and efficient. In “Figure 19 New input system implementation”, you can see my implementation of the new input system. It currently doesn’t accept input from a controller, but it shouldn’t be too difficult to implement that in the future. I did not implement controller support because other tasks had a higher priority, even considering the expected low amount of hours needed to support controllers.
+
+![Picture17](https://github.com/ngmeijer/TankSimulator/assets/58357808/eb281ada-12c1-46bf-9463-ea94e18e431c)
