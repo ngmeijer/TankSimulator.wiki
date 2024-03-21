@@ -17,7 +17,8 @@ A MIL-Dot reticle refers to a standard, specific pattern of duplex crosshair ret
 
 <h2>Drag coefficient implementation</h2>
 
-```private void UpdateShellsVelocity()
+```
+private void UpdateShellsVelocity()
 {
     foreach (Shell currentShell in _firedShells)
     {
@@ -25,7 +26,9 @@ A MIL-Dot reticle refers to a standard, specific pattern of duplex crosshair ret
         currentShell.RB.velocity -= currentShell.RB.velocity.normalized *    (float)deceleration;
     }
 }
+```
 
+```
 private const float AIR_DENSITY = 1.2f;
 private const float SHELL_FRONTAL_AREA = 0.035f;
 private const float DRAG_COEFFICIENT = 0.1f;
@@ -43,8 +46,20 @@ private double GetDeceleration(Rigidbody rb)
 
     return deceleration;
 }
+
 ```
 
 My implementation of the drag coefficient formula. For every shell that has been fired and is still active, the drag force is calculated and applied to the current velocity. A mechanical engineering student/friend explained the formula as I am not very skilled in physics/math so I asked him for help, after which I did my own research and attempt at implementing it. Eventually, he helped me a bit with the implementation.
 
 <h2>Bibliography</h2>
+[1] The Engineering ToolBox, “Drag Coefficient,” [Online]. Available: https://www.engineeringtoolbox.com/drag- coefficient-d_627.html. 
+<br>
+[2] Unity, “Wheel Collider component reference,” Unity, 23 06 2023. [Online]. Available: https://docs.unity3d.com/Manual/class-WheelCollider.html. [Accessed 29 06 2023].
+<br>
+[3] Trijicon, “Advanced Mil-Dot: Estimating Distance Using Your Scope,” 28 08 2019. [Online]. Available: https://www.trijicon.com/community/post/how-to-use-trijicon-accupoint-mil-dot-riflescopes#:~:text=A%20MIL %2DDot%20reticle%20refers,to%20allow%20for%20range%20estimation..
+<br>
+[4] C. Simpson, “Behavior trees for AI: How they work,” 18 07 2014. [Online]. Available: https://www.gamedeveloper.com/programming/behavior-trees-for-ai-how-they-work. [Accessed 05 2023].
+<br>
+[5] S. Castro, “Introduction to behavior trees,” 17 08 2021. [Online]. Available: https://robohub.org/introduction-to- behavior-trees/. [Accessed 05 2023].
+<br>
+[6] M. Pêcheux, “How to create a simple behaviour tree in Unity/C#,” 2 11 2021. [Online]. Available: https://medium.com/geekculture/how-to-create-a-simple-behaviour-tree-in-unity-c-3964c84c060e. [Accessed 05 2023]
