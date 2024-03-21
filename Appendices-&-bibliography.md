@@ -56,7 +56,7 @@ My implementation of the drag coefficient formula. For every shell that has been
 <br>
 [2] Unity, “Wheel Collider component reference,” Unity, 23 06 2023. [Online]. Available: https://docs.unity3d.com/Manual/class-WheelCollider.html. [Accessed 29 06 2023].
 <br>
-[3] Trijicon, “Advanced Mil-Dot: Estimating Distance Using Your Scope,” 28 08 2019. [Online]. Available: https://www.trijicon.com/community/post/how-to-use-trijicon-accupoint-mil-dot-riflescopes#:~:text=A%20MIL %2DDot%20reticle%20refers,to%20allow%20for%20range%20estimation..
+[3] Trijicon, “Advanced Mil-Dot: Estimating Distance Using Your Scope,” 28 08 2019. [Online]. Available: https://www.trijicon.com/community/post/how-to-use-trijicon-accupoint-mil-dot-riflescopes#:~:text=A%20MIL %2DDot%20reticle%20refers,to%20allow%20for%20range%20estimation
 <br>
 [4] C. Simpson, “Behavior trees for AI: How they work,” 18 07 2014. [Online]. Available: https://www.gamedeveloper.com/programming/behavior-trees-for-ai-how-they-work. [Accessed 05 2023].
 <br>
