@@ -1,6 +1,7 @@
 <h2>Behaviour tree</h2>
-A way to design AI behaviour, using a tree-like structure. The tree is built from a set of different node types. There is one “root node”, from which all other nodes are run. In my implementation, 2 different composite node types are being used. 
-* 	Sequence node: all child nodes have to return SUCCESS. Otherwise, if any child returns FAILURE, the node fails and stops checking the child nodes, and returns FAILURE itself.
+A way to design AI behaviour, using a tree-like structure. The tree is built from a set of different node types. There is one “root node”, from which all other nodes are run. In my implementation, 2 different composite node types are being used.
+
+* 	Sequence node: all child nodes have to return SUCCESS. Otherwise, if any child returns FAILURE, the node fails and stops checking the child nodes, and returns FAILURE itself.<br>
 * 	Selector node: if any child node returns SUCCESS, the node stops looping through the children and returns SUCCESS itself.
 
 <h2>Wheel collider</h2>
