@@ -4,7 +4,7 @@ To have a structured codebase from the start to make the rest of the development
 
 <br>
 While developing the components, I found that it started to become harder to work with. Because there were different “states” the tank could be in, it was very hard to properly organize what input should be accepted (for example, to prevent the tank from being able to drive while it already exploded into a million pieces). I quickly realized there should be a system in place to handle these transitions, so I started working on a Finite State Machine. Again, it should be as reusable as possible. I wrote the FSM into a template-format, so I could create a “tank-FSM”, a “camera-FSM”, and a “HUD-FSM”. This made all logic incredibly easy to organize, and access (but only when I need to) and prevents writing the same logic multiple times. 
-![Picture1](https://github.com/ngmeijer/TankSimulator/assets/58357808/d11d7851-b0b3-48b3-98e3-ab0b423ef12c)
+[Picture1](https://github.com/ngmeijer/TankSimulator/assets/58357808/d11d7851-b0b3-48b3-98e3-ab0b423ef12c)
 ![Picture2](https://github.com/ngmeijer/TankSimulator/assets/58357808/93fc15fb-7ee1-4ffd-a321-e43adebbde0d)
 
 <h2>Movement system</h2>
