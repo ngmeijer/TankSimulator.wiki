@@ -77,5 +77,6 @@ To blow more life into a game, in my opinion, it needs a presence other than the
 
 
 | Behaviour tree branch| Description    | Visualization    |
-| :---:   | :---: | :---: |
-| Cover | 301   | 283   |
+| :---:                | :---:          | :---:            |
+| Cover                | If the armour stats of any tank part reaches a certain threshold, the AI will generate a set of points on the NavMesh. These points are all candidates for positions of cover. After generating, the AI will filter out the best options, and then choose the closest option. The AI will move to the chosen cover point.| ![Picture8](https://github.com/ngmeijer/TankSimulator/assets/58357808/56687b87-9840-48c0-aaba-e9574fe8ff1e)|
+| Patrol               | The AI generates a set of points on the NavMesh. This time, these positions are possible patrol points. Again, the AI will filter out the best patrol points and then moves to the chosen patrol point. At first, I was planning to manually place patrol points (empty transforms) around the level from which the AI would filter a proper point, but that wouldn’t scale well at all if I decide I want to adjust the level design or create new levels. So I went for “random” point generation on the NavMesh. | ![Picture9](https://github.com/ngmeijer/TankSimulator/assets/58357808/8b39114c-7ccd-4778-9207-16efe6b8a047)|
